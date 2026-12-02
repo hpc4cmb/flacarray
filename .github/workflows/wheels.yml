@@ -90,8 +90,10 @@ jobs:
         CC=clang
       CIBW_BEFORE_BUILD_LINUX: ./packaging/wheels/install_deps_linux.sh
       CIBW_BEFORE_BUILD_MACOS: ./packaging/wheels/install_deps_osx.sh
-      CIBW_TEST_REQUIRES: h5py zarr
-      CIBW_BEFORE_TEST: export OMP_NUM_THREADS=2
+      # Restore h5py to TEST_REQUIRES once upstream supports 3.15
+      CIBW_TEST_REQUIRES: zarr
+      CIBW_BEFORE_TEST: >
+        if test ${{ matrix.python }} != "315"; then pip install h5py; fi; export OMP_NUM_THREADS=2
       CIBW_TEST_COMMAND: python3 -c 'import flacarray.tests; flacarray.tests.run()'
     steps:
       - name: Checkout
