@@ -34,7 +34,7 @@ jobs:
       - name: Install Dependencies
         run: |
           source ~/conda/etc/profile.d/conda.sh \
-            && conda create --yes -n docs python==3.12 \
+            && conda create --yes -n docs python==3.13 \
             && conda activate docs \
             && conda install --yes --file packaging/conda_build_requirements.txt
 
